@@ -1002,6 +1002,10 @@
     .research-card.reverse { direction: ltr; }
     .skills-section { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 8px; text-align: center; }
+    .feature-block { padding: 24px 20px !important; }
+    .feature-grid { grid-template-columns: 1fr !important; }
+    .feature-metrics { flex-wrap: wrap; }
+    .feature-metrics > div { flex: 1 1 45% !important; }
   }
 
   /* Intersection observer fade-in */
@@ -1035,12 +1039,13 @@
 <section id="hero" style="padding:0;max-width:none;">
   <canvas id="neural-canvas"></canvas>
   <div class="hero-inner">
-    <div class="hero-label">AI/ML Engineer · Computer Vision · GenAI</div>
+    <div class="hero-label">AI/ML Engineer · GenAI · Voice AI · Computer Vision</div>
     <div class="hero-name">Shravya<br>Gogula</div>
     <div class="hero-subtitle">Building intelligent systems at the intersection of robotics, vision & language</div>
     <div class="hero-tags">
       <span class="tag">LLMs & RAG</span>
       <span class="tag">Multi-Agent Systems</span>
+      <span class="tag">Voice AI &amp; Speech</span>
       <span class="tag">Computer Vision</span>
       <span class="tag">Robotic Automation</span>
       <span class="tag">Published Researcher</span>
@@ -1064,6 +1069,7 @@
     <div class="about-text">
       <p>I am an <strong>AI/ML Engineer</strong> with over 5 years of end-to-end experience building production-grade intelligent systems — from research labs to enterprise deployments.</p>
       <p>My work spans the rare intersection of <em>industrial robotics</em> and <em>large language models</em>. I've built real-time computer vision pipelines for high-temperature glass melting furnaces, and GenAI systems processing thousands of data points daily.</p>
+      <p>Most recently, at <strong>Leelaland Studios</strong>, I build multilingual <em>voice AI</em>: speech assessment, voice chatbots in 10 Indian languages, and the production APIs behind them.</p>
       <p>I hold an <strong>M.Sc. in Computer Science (AI Engineering)</strong> from TU Clausthal, Germany, and am a published author in the field of autonomous materials discovery and robotic glass synthesis.</p>
     </div>
     <div class="stats-grid">
@@ -1408,8 +1414,87 @@
   </div>
   <div class="divider"></div>
 
+  <!-- Leelaland Studios Feature Block -->
+  <div class="fade-in feature-block" style="margin-bottom:48px;border:1px solid rgba(255,107,53,0.2);background:var(--surface);padding:36px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--fire),var(--gold),transparent);"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(255,107,53,0.04),transparent 60%);pointer-events:none;"></div>
+
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:6px;">
+      <div style="font-family:'Bebas Neue';font-size:28px;color:var(--text);letter-spacing:0.04em;">AI Engineer</div>
+      <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fire);padding:3px 10px;border:1px solid rgba(255,107,53,0.3);border-radius:2px;">Sep 2026 – Present</div>
+    </div>
+    <div style="font-size:13px;color:var(--text-dim);margin-bottom:24px;letter-spacing:0.05em;">Leelaland Studios · India</div>
+
+    <div class="feature-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
+      <!-- Left: bullet points -->
+      <div>
+        <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--fire);margin-bottom:14px;">What I Built</div>
+        <ul class="timeline-points">
+          <li><strong style="color:var(--text);">Speech-assessment service</strong> — scores spoken audio against reference text with an ONNX ASR model + forced alignment, flagging an error only when both signals agree; tolerant scoring and audio cleaning for noisy recordings</li>
+          <li><strong style="color:var(--text);">Multilingual voice chatbots</strong> — Sarvam STT → LLM → TTS cascade for the Dadi Maa and Krishna characters, in 10 Indian languages with script-aware detection</li>
+          <li><strong style="color:var(--text);">Low-latency voice</strong> — moved slow GPU voice generation (Modal) off the request path and replaced it with pre-rendered audio, so live checks run on CPU only</li>
+          <li><strong style="color:var(--text);">AI companion backend</strong> — voice input and a multilingual safety screen that catches crisis messages before the LLM runs</li>
+          <li><strong style="color:var(--text);">Multi-LLM gateway &amp; profile APIs</strong> — GPT, Claude and Sarvam behind one interface, with per-user daily limits and per-chat model choice for testing</li>
+          <li><strong style="color:var(--text);">Safe releases &amp; evals</strong> — every change shipped on testing routes first; evaluation sets, LLM-as-judge and safety probes before prompt or model changes</li>
+        </ul>
+      </div>
+      <!-- Right: system cards -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Systems Deployed</div>
+        <div style="padding:12px 14px;border:1px solid var(--border);background:rgba(0,0,0,0.3);border-radius:2px;display:flex;align-items:center;gap:12px;transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(255,107,53,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <span style="font-size:20px;flex-shrink:0;">🎙️</span>
+          <div>
+            <div style="font-size:11px;color:var(--text);margin-bottom:2px;">Speech Assessment Service</div>
+            <div style="font-size:10px;color:var(--text-dim);">ONNX ASR · Forced alignment · CPU-only</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;border:1px solid var(--border);background:rgba(0,0,0,0.3);border-radius:2px;display:flex;align-items:center;gap:12px;transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,212,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <span style="font-size:20px;flex-shrink:0;">🗣️</span>
+          <div>
+            <div style="font-size:11px;color:var(--text);margin-bottom:2px;">Multilingual Voice Chatbots</div>
+            <div style="font-size:10px;color:var(--text-dim);">Sarvam STT → LLM → TTS · 10 languages</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;border:1px solid var(--border);background:rgba(0,0,0,0.3);border-radius:2px;display:flex;align-items:center;gap:12px;transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(245,200,66,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <span style="font-size:20px;flex-shrink:0;">🔀</span>
+          <div>
+            <div style="font-size:11px;color:var(--text);margin-bottom:2px;">Multi-LLM Gateway</div>
+            <div style="font-size:10px;color:var(--text-dim);">GPT · Claude · Sarvam · Per-user limits</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;border:1px solid var(--border);background:rgba(0,0,0,0.3);border-radius:2px;display:flex;align-items:center;gap:12px;transition:border-color 0.3s;" onmouseover="this.style.borderColor='rgba(0,212,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <span style="font-size:20px;flex-shrink:0;">☁️</span>
+          <div>
+            <div style="font-size:11px;color:var(--text);margin-bottom:2px;">Production APIs</div>
+            <div style="font-size:10px;color:var(--text-dim);">Fastify · TypeScript · FastAPI · AWS ECS, S3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact metrics row -->
+    <div class="feature-metrics" style="display:flex;gap:1px;background:var(--border);border:1px solid var(--border);">
+      <div style="flex:1;background:var(--bg);padding:16px;text-align:center;">
+        <div style="font-family:'Bebas Neue';font-size:28px;color:var(--fire);">10</div>
+        <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);">Indian languages<br>supported</div>
+      </div>
+      <div style="flex:1;background:var(--bg);padding:16px;text-align:center;">
+        <div style="font-family:'Bebas Neue';font-size:28px;color:var(--gold);">3</div>
+        <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);">LLM providers<br>in one gateway</div>
+      </div>
+      <div style="flex:1;background:var(--bg);padding:16px;text-align:center;">
+        <div style="font-family:'Bebas Neue';font-size:28px;color:var(--cyan);">4</div>
+        <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);">Production services<br>shipped to AWS</div>
+      </div>
+      <div style="flex:1;background:var(--bg);padding:16px;text-align:center;">
+        <div style="font-family:'Bebas Neue';font-size:28px;color:var(--fire);">CPU</div>
+        <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);">Live checks<br>no GPU wait</div>
+      </div>
+    </div>
+  </div>
+
   <!-- Isha Foundation Feature Block -->
-  <div class="fade-in" style="margin-bottom:48px;border:1px solid rgba(0,212,255,0.2);background:var(--surface);padding:36px;position:relative;overflow:hidden;">
+  <div class="fade-in feature-block" style="margin-bottom:48px;border:1px solid rgba(0,212,255,0.2);background:var(--surface);padding:36px;position:relative;overflow:hidden;">
     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--cyan),var(--fire),transparent);"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(0,212,255,0.04),transparent 60%);pointer-events:none;"></div>
 
@@ -1419,7 +1504,7 @@
     </div>
     <div style="font-size:13px;color:var(--text-dim);margin-bottom:24px;letter-spacing:0.05em;">Isha Foundation · India</div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
+    <div class="feature-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
       <!-- Left: bullet points -->
       <div>
         <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;">What I Built</div>
@@ -1467,7 +1552,7 @@
     </div>
 
     <!-- Impact metrics row -->
-    <div style="display:flex;gap:1px;background:var(--border);border:1px solid var(--border);">
+    <div class="feature-metrics" style="display:flex;gap:1px;background:var(--border);border:1px solid var(--border);">
       <div style="flex:1;background:var(--bg);padding:16px;text-align:center;">
         <div style="font-family:'Bebas Neue';font-size:28px;color:var(--cyan);">1K+</div>
         <div style="font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);">Messages/day<br>automated</div>
@@ -1562,6 +1647,10 @@
         <span class="skill-name">Vector DBs (Chroma)</span>
         <div class="skill-bar-wrap"><div class="skill-bar" style="--delay:0.3s;width:85%"></div></div>
       </div>
+      <div class="skill-item">
+        <span class="skill-name">Voice AI (STT / TTS / ASR)</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--delay:0.35s;width:88%"></div></div>
+      </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title">ML & Computer Vision</div>
@@ -1607,6 +1696,10 @@
       <div class="skill-item">
         <span class="skill-name">MongoDB / SQL</span>
         <div class="skill-bar-wrap"><div class="skill-bar" style="--delay:0.3s;width:78%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">TypeScript / AWS</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--delay:0.35s;width:82%"></div></div>
       </div>
     </div>
   </div>
